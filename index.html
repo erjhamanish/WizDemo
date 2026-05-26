@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack Pro — Smart Exercise Tracker</title>
+  <meta name="description" content="Track your workouts, monitor calories burned, and achieve your fitness goals with FitTrack Pro — the most advanced exercise tracking platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ===================== PARTICLES BACKGROUND ===================== -->
+<div id="particles-container"></div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">FitTrack<span class="logo-accent">Pro</span></span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+    <li><a href="#log-workout" class="nav-link" data-section="log-workout">Log Workout</a></li>
+    <li><a href="#library" class="nav-link" data-section="library">Exercise Library</a></li>
+    <li><a href="#reports" class="nav-link" data-section="reports">Reports</a></li>
+    <li><a href="#health-hub" class="nav-link" data-section="health-hub">Health Hub</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-primary" id="quickLogBtn">+ Quick Log</button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Your Ultimate Fitness Companion</div>
+    <h1 class="hero-title">
+      Train Smarter.<br/>
+      <span class="gradient-text">Track Everything.</span>
+    </h1>
+    <p class="hero-subtitle">Log exercises, track calories burned, monitor progress with stunning analytics, and access guided video demos — all in one place.</p>
+    <div class="hero-cta">
+      <button class="btn-primary btn-xl" onclick="scrollToSection('log-workout')">Start Tracking Today</button>
+      <button class="btn-ghost btn-xl" onclick="scrollToSection('library')">Browse Exercises</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value" id="heroTotalWorkouts">0</span>
+        <span class="hero-stat-label">Workouts Logged</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value" id="heroTotalCalories">0</span>
+        <span class="hero-stat-label">Calories Burned</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value" id="heroTotalSets">0</span>
+        <span class="hero-stat-label">Total Sets</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-ring ring-1"></div>
+    <div class="hero-ring ring-2"></div>
+    <div class="hero-ring ring-3"></div>
+    <div class="hero-image-wrap">
+      <img src="assets/hero_bg.png" alt="FitTrack Pro" class="hero-img" />
+    </div>
+    <div class="floating-card card-1">
+      <span class="fc-icon">🏋️</span>
+      <div>
+        <div class="fc-value">120 kg</div>
+        <div class="fc-label">Bench Press PR</div>
+      </div>
+    </div>
+    <div class="floating-card card-2">
+      <span class="fc-icon">🔥</span>
+      <div>
+        <div class="fc-value">847 kcal</div>
+        <div class="fc-label">Today's Burn</div>
+      </div>
+    </div>
+    <div class="floating-card card-3">
+      <span class="fc-icon">⚡</span>
+      <div>
+        <div class="fc-value">7 day</div>
+        <div class="fc-label">Streak 🔥</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section class="section" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Your <span class="gradient-text">Dashboard</span></h2>
+      <p class="section-subtitle">Your complete fitness overview at a glance</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="stats-grid">
+      <div class="stat-card" id="statTotalWorkouts">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-info">
+          <div class="stat-number" id="dashTotalWorkouts">0</div>
+          <div class="stat-label">Total Workouts</div>
+        </div>
+        <div class="stat-trend up">↑ All time</div>
+      </div>
+      <div class="stat-card" id="statTotalCalories">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-info">
+          <div class="stat-number" id="dashTotalCalories">0</div>
+          <div class="stat-label">Calories Burned</div>
+        </div>
+        <div class="stat-trend up">↑ Total</div>
+      </div>
+      <div class="stat-card" id="statTotalSets">
+        <div class="stat-icon">💪</div>
+        <div class="stat-info">
+          <div class="stat-number" id="dashTotalSets">0</div>
+          <div class="stat-label">Total Sets</div>
+        </div>
+        <div class="stat-trend up">↑ Logged</div>
+      </div>
+      <div class="stat-card" id="statTotalWeight">
+        <div class="stat-icon">⚖️</div>
+        <div class="stat-info">
+          <div class="stat-number" id="dashTotalWeight">0</div>
+          <div class="stat-label">Total Volume (kg)</div>
+        </div>
+        <div class="stat-trend up">↑ Lifted</div>
+      </div>
+    </div>
+
+    <!-- Recent Workouts + Body Part Chart -->
+    <div class="dashboard-grid">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Recent Workouts</h3>
+          <button class="btn-ghost btn-sm" onclick="scrollToSection('log-workout')">+ Add New</button>
+        </div>
+        <div id="recentWorkoutsList" class="recent-list">
+          <div class="empty-state">
+            <span class="empty-icon">🏋️</span>
+            <p>No workouts yet. Start logging!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Body Part Focus</h3>
+          <span class="badge badge-purple">This Month</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="bodyPartChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly Progress -->
+    <div class="glass-card mt-lg">
+      <div class="card-header">
+        <h3>Weekly Calorie Burn</h3>
+        <div class="chart-legend">
+          <span class="legend-dot purple"></span><span>Calories</span>
+        </div>
+      </div>
+      <div class="chart-wrap-wide">
+        <canvas id="weeklyCaloriesChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOG WORKOUT ===================== -->
+<section class="section section-alt" id="log-workout">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Log Your <span class="gradient-text">Workout</span></h2>
+      <p class="section-subtitle">Every rep counts. Track it all.</p>
+    </div>
+
+    <div class="log-grid">
+      <!-- Log Form -->
+      <div class="glass-card form-card">
+        <div class="form-progress">
+          <div class="progress-step active" id="step1ind">1 Exercise</div>
+          <div class="progress-divider"></div>
+          <div class="progress-step" id="step2ind">2 Details</div>
+          <div class="progress-divider"></div>
+          <div class="progress-step" id="step3ind">3 Confirm</div>
+        </div>
+
+        <form id="workoutForm">
+          <!-- Step 1: Exercise & Body Part -->
+          <div class="form-step active" id="formStep1">
+            <h3 class="step-title">Choose Exercise</h3>
+            <div class="form-group">
+              <label for="exerciseType">Exercise Type</label>
+              <select id="exerciseType" class="form-control" onchange="updateExerciseList()">
+                <option value="">-- Select Type --</option>
+                <option value="Strength">Strength Training</option>
+                <option value="Cardio">Cardio</option>
+                <option value="Flexibility">Flexibility / Stretching</option>
+                <option value="HIIT">HIIT</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Sport">Sport / Recreation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bodyPart">Body Part / Muscle Group</label>
+              <select id="bodyPart" class="form-control" onchange="updateExerciseList()">
+                <option value="">-- Select Body Part --</option>
+                <option value="Chest">Chest</option>
+                <option value="Back">Back</option>
+                <option value="Legs">Legs</option>
+                <option value="Shoulders">Shoulders</option>
+                <option value="Arms">Arms (Biceps/Triceps)</option>
+                <option value="Core">Core / Abs</option>
+                <option value="Glutes">Glutes</option>
+                <option value="Full Body">Full Body</option>
+                <option value="Cardio">Cardio (Heart)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="exerciseName">Exercise Name</label>
+              <div class="input-with-icon">
+                <select id="exerciseName" class="form-control">
+                  <option value="">-- Select or type exercise --</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="customExercise">Or enter custom exercise</label>
+              <input type="text" id="customExercise" class="form-control" placeholder="e.g., Cable Flyes, Box Jumps..." />
+            </div>
+            <button type="button" class="btn-primary btn-block" onclick="goToStep(2)">Next: Add Details →</button>
+          </div>
+
+          <!-- Step 2: Sets, Reps, Weight, Duration -->
+          <div class="form-step" id="formStep2">
+            <h3 class="step-title">Workout Details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sets">Sets</label>
+                <input type="number" id="sets" class="form-control" placeholder="e.g., 3" min="1" max="50" />
+              </div>
+              <div class="form-group">
+                <label for="reps">Reps per Set</label>
+                <input type="number" id="reps" class="form-control" placeholder="e.g., 12" min="1" max="200" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" class="form-control" placeholder="0 for bodyweight" min="0" step="0.5" />
+              </div>
+              <div class="form-group">
+                <label for="duration">Duration (min)</label>
+                <input type="number" id="duration" class="form-control" placeholder="e.g., 45" min="1" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bodyWeight">Your Body Weight (kg) <span class="hint">for calorie calc</span></label>
+              <input type="number" id="bodyWeight" class="form-control" placeholder="e.g., 75" min="30" max="300" value="75" />
+            </div>
+            <div class="form-group">
+              <label for="youtubeLink">YouTube Demo Link (optional)</label>
+              <input type="url" id="youtubeLink" class="form-control" placeholder="https://youtube.com/watch?v=..." />
+            </div>
+            <div class="form-group">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" class="form-control" rows="2" placeholder="How did it feel? Any PRs?"></textarea>
+            </div>
+
+            <!-- Calorie Preview -->
+            <div class="calorie-preview" id="caloriePreview">
+              <div class="calorie-preview-icon">🔥</div>
+              <div>
+                <div class="calorie-preview-value" id="calorieEstimate">0 kcal</div>
+                <div class="calorie-preview-label">Estimated Calories Burned</div>
+              </div>
+              <button type="button" class="btn-ghost btn-sm" onclick="recalcCalories()">Recalculate</button>
+            </div>
+
+            <div class="form-row btn-row">
+              <button type="button" class="btn-ghost btn-block" onclick="goToStep(1)">← Back</button>
+              <button type="button" class="btn-primary btn-block" onclick="goToStep(3)">Next: Confirm →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Confirmation -->
+          <div class="form-step" id="formStep3">
+            <h3 class="step-title">Confirm & Save</h3>
+            <div class="confirm-summary" id="confirmSummary"></div>
+            <div class="form-group">
+              <label for="workoutDate">Date</label>
+              <input type="date" id="workoutDate" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="mood">How was your energy today?</label>
+              <div class="mood-picker" id="moodPicker">
+                <button type="button" class="mood-btn active" data-mood="💪 Crushed it">💪 Crushed it</button>
+                <button type="button" class="mood-btn" data-mood="😊 Good">😊 Good</button>
+                <button type="button" class="mood-btn" data-mood="😐 Average">😐 Average</button>
+                <button type="button" class="mood-btn" data-mood="😓 Tough day">😓 Tough day</button>
+              </div>
+            </div>
+            <div class="form-row btn-row">
+              <button type="button" class="btn-ghost btn-block" onclick="goToStep(2)">← Back</button>
+              <button type="submit" class="btn-primary btn-block btn-save" id="saveBtn">💾 Save Workout</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Workout History -->
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Workout Log</h3>
+          <div class="filter-pills">
+            <button class="pill active" data-filter="all" onclick="filterLog('all', this)">All</button>
+            <button class="pill" data-filter="Strength" onclick="filterLog('Strength', this)">Strength</button>
+            <button class="pill" data-filter="Cardio" onclick="filterLog('Cardio', this)">Cardio</button>
+            <button class="pill" data-filter="HIIT" onclick="filterLog('HIIT', this)">HIIT</button>
+          </div>
+        </div>
+        <div id="workoutLog" class="workout-log">
+          <div class="empty-state">
+            <span class="empty-icon">📋</span>
+            <p>No workouts logged yet. Fill in the form to get started!</p>
+          </div>
+        </div>
+        <div class="log-footer">
+          <button class="btn-ghost btn-sm" id="clearLogBtn" onclick="confirmClearLog()">🗑️ Clear All</button>
+          <button class="btn-ghost btn-sm" onclick="exportWorkouts()">⬇️ Export CSV</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXERCISE LIBRARY ===================== -->
+<section class="section" id="library">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Exercise <span class="gradient-text">Library</span></h2>
+      <p class="section-subtitle">50+ exercises with video demos, muscle targets, and calorie data</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="library-filters">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="librarySearch" class="search-input" placeholder="Search exercises..." oninput="filterLibrary()" />
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" data-libfilter="All" onclick="filterLibraryCategory('All', this)">All</button>
+        <button class="pill" data-libfilter="Chest" onclick="filterLibraryCategory('Chest', this)">Chest</button>
+        <button class="pill" data-libfilter="Back" onclick="filterLibraryCategory('Back', this)">Back</button>
+        <button class="pill" data-libfilter="Legs" onclick="filterLibraryCategory('Legs', this)">Legs</button>
+        <button class="pill" data-libfilter="Shoulders" onclick="filterLibraryCategory('Shoulders', this)">Shoulders</button>
+        <button class="pill" data-libfilter="Arms" onclick="filterLibraryCategory('Arms', this)">Arms</button>
+        <button class="pill" data-libfilter="Core" onclick="filterLibraryCategory('Core', this)">Core</button>
+        <button class="pill" data-libfilter="Cardio" onclick="filterLibraryCategory('Cardio', this)">Cardio</button>
+        <button class="pill" data-libfilter="Full Body" onclick="filterLibraryCategory('Full Body', this)">Full Body</button>
+      </div>
+    </div>
+
+    <!-- Library Grid -->
+    <div class="exercise-grid" id="exerciseLibraryGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== REPORTS ===================== -->
+<section class="section section-alt" id="reports">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Progress <span class="gradient-text">Reports</span></h2>
+      <p class="section-subtitle">Deep-dive analytics to keep you on track</p>
+    </div>
+
+    <!-- Report Date Range -->
+    <div class="report-controls">
+      <div class="date-range">
+        <label>From</label>
+        <input type="date" id="reportFrom" class="form-control form-control-sm" onchange="updateReports()" />
+        <label>To</label>
+        <input type="date" id="reportTo" class="form-control form-control-sm" onchange="updateReports()" />
+      </div>
+      <button class="btn-primary btn-sm" onclick="updateReports()">Generate Report</button>
+      <button class="btn-ghost btn-sm" onclick="exportReport()">📄 Export PDF</button>
+    </div>
+
+    <!-- Report Summary Cards -->
+    <div class="stats-grid" id="reportSummaryCards">
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <div class="stat-number" id="reportWorkouts">0</div>
+          <div class="stat-label">Workouts</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-info">
+          <div class="stat-number" id="reportCalories">0</div>
+          <div class="stat-label">Calories Burned</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💪</div>
+        <div class="stat-info">
+          <div class="stat-number" id="reportSets">0</div>
+          <div class="stat-label">Total Sets</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚖️</div>
+        <div class="stat-info">
+          <div class="stat-number" id="reportVolume">0</div>
+          <div class="stat-label">Volume (kg)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="reports-grid">
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Calories Over Time</h3>
+        </div>
+        <div class="chart-wrap-wide">
+          <canvas id="reportCaloriesChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Workout Type Distribution</h3>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="reportTypeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Sets per Body Part</h3>
+        </div>
+        <div class="chart-wrap-wide">
+          <canvas id="reportBodyPartChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>Volume Progression</h3>
+        </div>
+        <div class="chart-wrap-wide">
+          <canvas id="reportVolumeChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workout Table -->
+    <div class="glass-card mt-lg">
+      <div class="card-header">
+        <h3>Detailed Log</h3>
+        <span class="badge badge-purple" id="reportCount">0 entries</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="reportTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Exercise</th>
+              <th>Type</th>
+              <th>Body Part</th>
+              <th>Sets</th>
+              <th>Reps</th>
+              <th>Weight</th>
+              <th>Calories</th>
+              <th>Mood</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody">
+            <tr><td colspan="9" class="empty-table">No data for selected period</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HEALTH HUB ===================== -->
+<section class="section" id="health-hub">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Health <span class="gradient-text">Hub</span></h2>
+      <p class="section-subtitle">Science-backed knowledge to fuel your fitness journey</p>
+    </div>
+
+    <!-- BMR / TDEE Calculator -->
+    <div class="glass-card calculator-card">
+      <div class="calc-header">
+        <h3>🧮 BMR & TDEE Calculator</h3>
+        <p>Know your daily calorie needs based on your goals</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="calcAge" class="form-control" placeholder="25" value="25" min="10" max="100" />
+            </div>
+            <div class="form-group">
+              <label>Gender</label>
+              <select id="calcGender" class="form-control">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Height (cm)</label>
+              <input type="number" id="calcHeight" class="form-control" placeholder="175" value="175" />
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" id="calcWeight" class="form-control" placeholder="75" value="75" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Activity Level</label>
+            <select id="calcActivity" class="form-control">
+              <option value="1.2">Sedentary (desk job, no exercise)</option>
+              <option value="1.375">Lightly Active (1–3 days/week)</option>
+              <option value="1.55" selected>Moderately Active (3–5 days/week)</option>
+              <option value="1.725">Very Active (6–7 days/week)</option>
+              <option value="1.9">Extra Active (athlete, physical job)</option>
+            </select>
+          </div>
+          <button class="btn-primary btn-block" onclick="calculateBMR()">Calculate My Needs</button>
+        </div>
+        <div class="calc-results" id="calcResults">
+          <div class="calc-result-card">
+            <div class="calc-result-label">BMR</div>
+            <div class="calc-result-value" id="bmrValue">— kcal/day</div>
+            <div class="calc-result-desc">Calories burned at rest</div>
+          </div>
+          <div class="calc-result-card">
+            <div class="calc-result-label">TDEE</div>
+            <div class="calc-result-value" id="tdeeValue">— kcal/day</div>
+            <div class="calc-result-desc">Total daily energy expenditure</div>
+          </div>
+          <div class="calc-result-card">
+            <div class="calc-result-label">To Lose Weight</div>
+            <div class="calc-result-value" id="loseValue">— kcal/day</div>
+            <div class="calc-result-desc">TDEE − 500 kcal deficit</div>
+          </div>
+          <div class="calc-result-card">
+            <div class="calc-result-label">To Gain Muscle</div>
+            <div class="calc-result-value" id="gainValue">— kcal/day</div>
+            <div class="calc-result-desc">TDEE + 300 kcal surplus</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits of Exercise -->
+    <div class="section-subheader">
+      <h3>Why Exercise? <span class="gradient-text">The Science</span></h3>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card" data-delay="0">
+        <div class="benefit-icon">❤️</div>
+        <h4>Heart Health</h4>
+        <p>Regular cardio strengthens the heart muscle, lowers resting heart rate by 10–15 bpm, reduces blood pressure by up to 8 mmHg, and cuts cardiovascular disease risk by 35%.</p>
+        <div class="benefit-stat">35% ↓ CVD Risk</div>
+      </div>
+      <div class="benefit-card" data-delay="100">
+        <div class="benefit-icon">🧠</div>
+        <h4>Brain Power</h4>
+        <p>Exercise releases BDNF (brain-derived neurotrophic factor), improving memory, focus, and learning. Just 20 minutes of aerobic exercise boosts cognitive function for up to 2 hours.</p>
+        <div class="benefit-stat">+20% Focus Boost</div>
+      </div>
+      <div class="benefit-card" data-delay="200">
+        <div class="benefit-icon">💪</div>
+        <h4>Muscle & Strength</h4>
+        <p>Progressive overload triggers muscle protein synthesis (MPS). Strength training 3x/week can increase muscle mass by 1–2 kg in the first 3 months of consistent training.</p>
+        <div class="benefit-stat">+2 kg Muscle / Month</div>
+      </div>
+      <div class="benefit-card" data-delay="300">
+        <div class="benefit-icon">🔥</div>
+        <h4>Fat Loss</h4>
+        <p>Building 1 kg of muscle increases your resting metabolism by ~50 kcal/day. HIIT burns 25–30% more calories than steady-state cardio and elevates metabolism for 24–48 hours.</p>
+        <div class="benefit-stat">+50 kcal/day per kg Muscle</div>
+      </div>
+      <div class="benefit-card" data-delay="400">
+        <div class="benefit-icon">😴</div>
+        <h4>Sleep Quality</h4>
+        <p>Regular exercise increases deep sleep stages by up to 75%. It reduces time to fall asleep by 55% and decreases daytime fatigue. Morning exercise is especially effective.</p>
+        <div class="benefit-stat">75% Better Deep Sleep</div>
+      </div>
+      <div class="benefit-card" data-delay="500">
+        <div class="benefit-icon">🦴</div>
+        <h4>Bone Density</h4>
+        <p>Weight-bearing exercise stimulates bone remodeling and increases bone mineral density. It reduces osteoporosis risk by up to 45% and helps prevent age-related bone loss.</p>
+        <div class="benefit-stat">45% ↓ Osteoporosis Risk</div>
+      </div>
+      <div class="benefit-card" data-delay="0">
+        <div class="benefit-icon">😊</div>
+        <h4>Mental Health</h4>
+        <p>Exercise releases endorphins, serotonin, and dopamine — the "happiness trio". It's clinically proven to reduce depression symptoms by 47% and anxiety by 48%.</p>
+        <div class="benefit-stat">47% ↓ Depression</div>
+      </div>
+      <div class="benefit-card" data-delay="100">
+        <div class="benefit-icon">🛡️</div>
+        <h4>Immunity Boost</h4>
+        <p>Moderate exercise increases natural killer cell activity and reduces inflammation. People who exercise regularly get 43% fewer upper respiratory infections.</p>
+        <div class="benefit-stat">43% Fewer Illnesses</div>
+      </div>
+      <div class="benefit-card" data-delay="200">
+        <div class="benefit-icon">⚡</div>
+        <h4>Longevity</h4>
+        <p>150 min/week of moderate exercise adds an average of 3.4 years to your life. It also compresses morbidity — you stay healthier for longer before decline.</p>
+        <div class="benefit-stat">+3.4 Years of Life</div>
+      </div>
+    </div>
+
+    <!-- Nutrition Tips -->
+    <div class="section-subheader mt-xl">
+      <h3>Nutrition <span class="gradient-text">Essentials</span></h3>
+    </div>
+    <div class="nutrition-grid">
+      <div class="nutrition-card">
+        <div class="nutrition-icon">🥩</div>
+        <h4>Protein</h4>
+        <div class="nutrition-target">1.6–2.2g / kg bodyweight</div>
+        <p>Essential for muscle repair and growth. Aim for 20–40g per meal for maximal MPS. Best sources: chicken, eggs, Greek yogurt, tofu, whey protein.</p>
+      </div>
+      <div class="nutrition-card">
+        <div class="nutrition-icon">🍚</div>
+        <h4>Carbohydrates</h4>
+        <div class="nutrition-target">3–5g / kg bodyweight</div>
+        <p>Primary fuel for high-intensity exercise. Prioritize complex carbs (oats, rice, sweet potato) and time them around workouts for peak performance.</p>
+      </div>
+      <div class="nutrition-card">
+        <div class="nutrition-icon">🥑</div>
+        <h4>Healthy Fats</h4>
+        <div class="nutrition-target">0.5–1.5g / kg bodyweight</div>
+        <p>Critical for hormone production (including testosterone). Sources: avocado, olive oil, nuts, fatty fish (omega-3 reduces inflammation post-workout).</p>
+      </div>
+      <div class="nutrition-card">
+        <div class="nutrition-icon">💧</div>
+        <h4>Hydration</h4>
+        <div class="nutrition-target">35–45 ml / kg bodyweight</div>
+        <p>Even 2% dehydration reduces strength by 10% and endurance by 30%. Drink 500ml pre-workout and 150–250ml every 15–20 minutes during exercise.</p>
+      </div>
+      <div class="nutrition-card">
+        <div class="nutrition-icon">⏱️</div>
+        <h4>Pre-Workout</h4>
+        <div class="nutrition-target">60–90 min before</div>
+        <p>Complex carbs + protein. Example: Oats with banana + whey, or whole grain toast with eggs. Avoid high-fat meals that slow digestion.</p>
+      </div>
+      <div class="nutrition-card">
+        <div class="nutrition-icon">🔄</div>
+        <h4>Post-Workout</h4>
+        <div class="nutrition-target">Within 30–45 min after</div>
+        <p>Fast protein + simple carbs. Example: Whey shake + banana, chocolate milk, or Greek yogurt with fruit. This is the anabolic window — use it.</p>
+      </div>
+    </div>
+
+    <!-- Tips & Tricks -->
+    <div class="tips-section mt-xl">
+      <div class="section-subheader">
+        <h3>Pro <span class="gradient-text">Tips</span></h3>
+      </div>
+      <div class="tips-accordion" id="tipsAccordion">
+        <div class="tip-item">
+          <button class="tip-header" onclick="toggleTip(this)">
+            <span>💡 Progressive Overload — The #1 Rule</span>
+            <span class="tip-arrow">+</span>
+          </button>
+          <div class="tip-body">
+            <p>Progressive overload is the gradual increase of stress placed on the body during training. Add 2.5kg to your lift every 1–2 weeks, or add 1 extra rep per set. Never do the same workout twice — your body adapts in 6–8 workouts. Track everything (that's what FitTrack Pro is for!) to ensure you're always progressing.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <button class="tip-header" onclick="toggleTip(this)">
+            <span>😴 Recovery Is Where You Grow</span>
+            <span class="tip-arrow">+</span>
+          </button>
+          <div class="tip-body">
+            <p>Muscles don't grow during the workout — they grow during sleep and rest. Aim for 7–9 hours of quality sleep. Each muscle group needs 48–72 hours between sessions. Overtraining without recovery leads to injury, not gains. Active recovery (walking, light stretching) on rest days accelerates healing.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <button class="tip-header" onclick="toggleTip(this)">
+            <span>🎯 Compound vs Isolation Exercises</span>
+            <span class="tip-arrow">+</span>
+          </button>
+          <div class="tip-body">
+            <p>Compound exercises (squat, deadlift, bench, overhead press, row) engage multiple muscle groups simultaneously and should form the foundation of your program — they burn more calories and trigger more anabolic hormone release. Isolation exercises (curls, flyes, lateral raises) are finishing moves to target specific muscles after compounds.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <button class="tip-header" onclick="toggleTip(this)">
+            <span>🔥 Maximize Fat Burning — EPOC Effect</span>
+            <span class="tip-arrow">+</span>
+          </button>
+          <div class="tip-body">
+            <p>EPOC (Excess Post-Exercise Oxygen Consumption) — often called the "afterburn effect" — means you continue burning calories for up to 38 hours after intense exercise. HIIT and heavy compound lifting maximise EPOC. A 45-minute HIIT session can burn an additional 150–200 kcal the following day purely through EPOC.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <button class="tip-header" onclick="toggleTip(this)">
+            <span>📐 Mind-Muscle Connection</span>
+            <span class="tip-arrow">+</span>
+          </button>
+          <div class="tip-body">
+            <p>Actively thinking about the muscle you're working during an exercise can increase muscle activation by up to 35%. Slow down the eccentric (lowering) phase of each rep to 3–4 seconds. This increases time under tension, a key driver of hypertrophy (muscle growth). Squeeze hard at peak contraction on every rep.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <button class="tip-header" onclick="toggleTip(this)">
+            <span>🌡️ Warm Up Right, Cool Down Always</span>
+            <span class="tip-arrow">+</span>
+          </button>
+          <div class="tip-body">
+            <p>A proper warm-up increases muscle temperature by 1–2°C, improving power output by up to 25% and reducing injury risk by 50%. Spend 5–10 minutes on dynamic stretching and light cardio. After training, 5–10 minutes of static stretching reduces next-day soreness (DOMS) by up to 30% and improves long-term flexibility.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workout Splits -->
+    <div class="mt-xl">
+      <div class="section-subheader">
+        <h3>Popular Workout <span class="gradient-text">Splits</span></h3>
+      </div>
+      <div class="splits-grid">
+        <div class="split-card">
+          <div class="split-badge">Beginner</div>
+          <h4>Full Body 3x/Week</h4>
+          <div class="split-days">
+            <div class="split-day"><span class="day-label">Mon</span><span class="day-content">Full Body</span></div>
+            <div class="split-day rest"><span class="day-label">Tue</span><span class="day-content">Rest</span></div>
+            <div class="split-day"><span class="day-label">Wed</span><span class="day-content">Full Body</span></div>
+            <div class="split-day rest"><span class="day-label">Thu</span><span class="day-content">Rest</span></div>
+            <div class="split-day"><span class="day-label">Fri</span><span class="day-content">Full Body</span></div>
+            <div class="split-day rest"><span class="day-label">Sat</span><span class="day-content">Active Rest</span></div>
+            <div class="split-day rest"><span class="day-label">Sun</span><span class="day-content">Rest</span></div>
+          </div>
+          <p>Best for beginners. Each session hits all muscle groups, maximizing frequency for faster neuromuscular adaptation.</p>
+        </div>
+        <div class="split-card">
+          <div class="split-badge intermediate">Intermediate</div>
+          <h4>Push / Pull / Legs</h4>
+          <div class="split-days">
+            <div class="split-day push"><span class="day-label">Mon</span><span class="day-content">Push</span></div>
+            <div class="split-day pull"><span class="day-label">Tue</span><span class="day-content">Pull</span></div>
+            <div class="split-day legs"><span class="day-label">Wed</span><span class="day-content">Legs</span></div>
+            <div class="split-day rest"><span class="day-label">Thu</span><span class="day-content">Rest</span></div>
+            <div class="split-day push"><span class="day-label">Fri</span><span class="day-content">Push</span></div>
+            <div class="split-day pull"><span class="day-label">Sat</span><span class="day-content">Pull</span></div>
+            <div class="split-day legs"><span class="day-label">Sun</span><span class="day-content">Legs</span></div>
+          </div>
+          <p>PPL 6x/week. Push = chest, shoulders, triceps. Pull = back, biceps. Legs = quads, hamstrings, glutes, calves.</p>
+        </div>
+        <div class="split-card">
+          <div class="split-badge advanced">Advanced</div>
+          <h4>Upper / Lower Split</h4>
+          <div class="split-days">
+            <div class="split-day push"><span class="day-label">Mon</span><span class="day-content">Upper A</span></div>
+            <div class="split-day legs"><span class="day-label">Tue</span><span class="day-content">Lower A</span></div>
+            <div class="split-day rest"><span class="day-label">Wed</span><span class="day-content">Rest</span></div>
+            <div class="split-day push"><span class="day-label">Thu</span><span class="day-content">Upper B</span></div>
+            <div class="split-day legs"><span class="day-label">Fri</span><span class="day-content">Lower B</span></div>
+            <div class="split-day rest"><span class="day-label">Sat</span><span class="day-content">Cardio</span></div>
+            <div class="split-day rest"><span class="day-label">Sun</span><span class="day-content">Rest</span></div>
+          </div>
+          <p>4-day split with A/B variation. Each muscle group hit 2x/week. Ideal balance of frequency, volume, and recovery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">FitTrack<span class="logo-accent">Pro</span></span>
+        </div>
+        <p>The ultimate fitness tracking platform. Train smarter, recover better, and achieve more.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Features</h5>
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#log-workout">Log Workout</a></li>
+          <li><a href="#library">Exercise Library</a></li>
+          <li><a href="#reports">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Health Hub</h5>
+        <ul>
+          <li><a href="#health-hub">BMR Calculator</a></li>
+          <li><a href="#health-hub">Benefits of Exercise</a></li>
+          <li><a href="#health-hub">Nutrition Guide</a></li>
+          <li><a href="#health-hub">Workout Splits</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Your Stats</h5>
+        <div class="footer-stats">
+          <div class="footer-stat">
+            <span id="footerWorkouts">0</span> Workouts
+          </div>
+          <div class="footer-stat">
+            <span id="footerCalories">0</span> kcal Burned
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FitTrack Pro. Built for fitness enthusiasts who track every rep. Data stored locally on your device.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== EXERCISE DETAIL MODAL ===================== -->
+<div class="modal-overlay" id="exerciseModal" onclick="closeModal(event)">
+  <div class="modal-card" id="exerciseModalCard">
+    <button class="modal-close" onclick="closeExerciseModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ===================== TOAST NOTIFICATION ===================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== QUICK LOG MODAL ===================== -->
+<div class="modal-overlay" id="quickLogModal" onclick="closeQuickLog(event)">
+  <div class="modal-card quick-log-modal">
+    <button class="modal-close" onclick="closeQuickLogModal()">✕</button>
+    <h3>⚡ Quick Log</h3>
+    <p>Jump straight to the workout logger</p>
+    <button class="btn-primary btn-block mt-md" onclick="closeQuickLogModal(); scrollToSection('log-workout')">Go to Workout Logger →</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
